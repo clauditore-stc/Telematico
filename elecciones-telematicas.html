@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elecciones telemáticas · Prueba</title>
+<meta name="claude:search" content="Pantalla de demostración para gestionar elecciones telemáticas de llamamientos. Lista compacta con pestañas Futuras, Activas y Pasadas, filtros por puesto y fechas, y columnas de publicación, inicio, fin y adjudicación. Estilo de panel administrativo con barra lateral oscura y cabecera roja.">
+<style>
+:root{
+  --rojo:#d4101f;--azul:#1d4ed8;--azul-c:#e8efff;--lat:#1b2432;--lat-t:#aab4c4;
+  --fondo:#f3f5f8;--panel:#fff;--cab:#fafbfc;--borde:#e2e6ec;--texto:#1c2430;--tenue:#6b7686;
+  --verde:#15803d;--verde-c:#e3f5e9;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fondo:#11161e;--panel:#192130;--cab:#1e283a;--borde:#2c374b;--texto:#e6eaf0;--tenue:#98a3b5;
+  --azul-c:#1e3263;--verde-c:#13321f;--verde:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#11161e;--panel:#192130;--cab:#1e283a;--borde:#2c374b;--texto:#e6eaf0;--tenue:#98a3b5;--azul-c:#1e3263;--verde-c:#13321f;--verde:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+.shell{display:flex;min-height:100vh}
+.side{width:190px;background:var(--lat);color:var(--lat-t);display:flex;flex-direction:column;flex-shrink:0}
+.marca{display:flex;gap:8px;align-items:center;padding:12px;color:#fff}.marca small{display:block;font-size:9px;color:var(--lat-t)}
+.marca i{width:6px;height:24px;background:var(--rojo);border-radius:2px}
+.side nav{flex:1;padding:6px 0}.side a{display:block;padding:7px 14px}
+.side a.on{background:#2a3547;color:#fff;border-left:3px solid var(--azul)}
+.side p{margin:12px 14px 4px;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.user{display:flex;gap:8px;align-items:center;padding:12px;color:#fff;border-top:1px solid #2a3547}.user small{display:block;font-size:9px;color:var(--lat-t)}
+.av{background:#2a3547;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:10px;font-weight:600}
+.main{flex:1;min-width:0}
+.top{background:var(--rojo);color:#fff;height:38px;padding:0 16px;display:flex;justify-content:space-between;align-items:center}.top .av{background:rgba(255,255,255,.25)}
+.cont{padding:16px 20px}
+.tit{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.tit small{font-size:10px;color:var(--tenue);letter-spacing:.05em}.tit h1{margin:2px 0;font-size:22px}.tit p{margin:0;color:var(--tenue);font-size:12px}
+.btn{border:1px solid var(--borde);background:var(--panel);color:var(--texto);border-radius:6px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.az{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tabs button:focus-visible,th.o:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.fil{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:10px 14px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.fil label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:11px}.fil .l{flex:1;min-width:200px}
+.fil select,.fil input{border:1px solid var(--borde);border-radius:6px;padding:6px 8px;font:inherit;font-weight:400;background:var(--panel);color:var(--texto)}
+.fil .ac{display:flex;gap:8px;margin-left:auto}
+.card{background:var(--panel);border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--borde)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font:inherit;font-weight:600;color:var(--tenue);cursor:pointer}
+.tabs button.s{color:var(--azul);border-bottom-color:var(--azul)}
+.n{background:var(--fondo);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px}.s .n{background:var(--azul-c)}
+.sc{overflow:auto;max-height:calc(100vh - 330px)}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--cab);text-align:left;font-size:11px;color:var(--tenue);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--borde);white-space:nowrap}
+th.o{cursor:pointer;user-select:none}th.o:hover{color:var(--texto)}
+td{padding:6px 12px;border-bottom:1px solid var(--borde);height:44px;vertical-align:middle}
+tbody tr:hover{background:var(--cab)}
+.r{text-align:right}.nm{font-weight:600}.dt{font-size:11px;color:var(--tenue)}.f{font-variant-numeric:tabular-nums;white-space:nowrap}.t{color:var(--tenue)}
+.chip{display:inline-block;background:var(--fondo);border:1px solid var(--borde);border-radius:5px;padding:2px 8px;white-space:nowrap}
+.chip b{background:var(--azul-c);color:var(--azul);border-radius:8px;padding:0 6px;margin-left:4px;font-size:11px}
+.es{display:inline-block;border-radius:10px;padding:2px 9px;font-size:11px;font-weight:600}
+.es.activa{background:var(--verde-c);color:var(--verde)}.es.futura{background:var(--azul-c);color:var(--azul)}.es.pasada{background:var(--fondo);color:var(--tenue)}
+.bar{height:3px;background:var(--borde);border-radius:2px;margin-top:4px;width:78px;overflow:hidden}.bar i{display:block;height:100%;background:var(--verde)}
+.ic{border:1px solid var(--borde);background:var(--panel);color:var(--texto);border-radius:6px;width:28px;height:28px;cursor:pointer}
+.vac{text-align:center;color:var(--tenue);padding:28px;height:auto}
+.pie{padding:8px 14px;font-size:11px;color:var(--tenue);border-top:1px solid var(--borde)}
+@media(max-width:800px){.side{display:none}.tit{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="marca"><i></i><div><strong>SIMPA-Núcleos</strong><small>GOBIERNO</small></div></div>
+  <nav><a>Inicio</a><a>Mantenimiento</a><p>Construcción de listas</p><a>Listas</a><p>Ofertas</p><a>Listado</a><a>Otros centros</a>
+  <p>Llamamientos</p><a>Telefónico</a><a class="on">Telemático</a><a>Banco de pruebas del motor</a><p>Expediente</p><a>Por personas</a></nav>
+  <div class="user"><span class="av">AO</span><div><strong>Usuario de prueba</strong><small>Función Pública</small></div></div>
+</aside>
+<div class="main">
+<header class="top"><span>☰</span><span class="av">AO</span></header>
+<main class="cont">
+  <div class="tit"><div><small>LLAMAMIENTOS</small><h1>Elecciones telemáticas</h1><p>Planifique, publique y adjudique las elecciones telemáticas.</p></div>
+  <button class="btn az">+ Nueva elección telemática</button></div>
+  <section class="fil">
+    <label class="l">Puesto de trabajo<select id="fp"><option value="">Seleccione un puesto…</option></select></label>
+    <label>Publicación desde<input type="date" id="fd"></label>
+    <label>Publicación hasta<input type="date" id="fh"></label>
+    <div class="ac"><button class="btn" id="bl">Limpiar</button><button class="btn az" id="bb">Buscar</button></div>
+  </section>
+  <section class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="sc"><table><thead><tr>
+      <th class="o" tabindex="0" data-c="nombre">Elección</th><th>Puesto</th>
+      <th class="o" tabindex="0" data-c="pub">Publicación</th><th class="o" tabindex="0" data-c="ini">Inicio</th>
+      <th class="o" tabindex="0" data-c="fin">Fin</th><th>Adjudicación</th><th>Estado</th><th class="r">Acciones</th>
+    </tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="pie" id="pie"></div>
+  </section>
+</main></div></div>
+<script>
+// Datos de prueba: fechas relativas a "ahora" para que siempre haya elecciones en cada pestaña
+var H=3600000,now=Date.now(),h=function(x){return now+x*H};
+var DATA=[
+ ["Prueba 1","Sondista",1,h(-200),h(-180),h(-30)],
+ ["Campaña pruebas ALBA","Administrativo",4,h(-300),h(-290),h(120)],
+ ["Prueba 2","Auxiliar",7,h(-70),h(-48),h(60)],
+ ["Prueba 3","Técnico",2,h(-50),h(-24),h(200)],
+ ["Prueba 4","Celador",3,h(40),h(60),h(150)],
+ ["Prueba 5","Enfermería",12,h(80),h(110),h(280)],
+ ["Prueba 6","Administrativo",5,h(-900),h(-880),h(-700),h(-680)],
+ ["Prueba 7","Sondista",2,h(-700),h(-680),h(-520),h(-500)],
+ ["Prueba 8","Técnico",1,h(-500),h(-480),h(-340)]
+].map(function(r,i){return{id:i,nombre:r[0],puesto:r[1],ofertas:r[2],pub:r[3],ini:r[4],fin:r[5],adj:r[6]||null}});
+DATA.forEach(function(e){e.estado=now<e.ini?"futura":now<=e.fin?"activa":"pasada"});
+
+var estado="activa",ap={p:"",d:"",h:""},ord={c:"fin",asc:true};
+var $=function(i){return document.getElementById(i)};
+var pad=function(n){return(n<10?"0":"")+n};
+function fmt(t){var d=new Date(t);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+String(d.getFullYear()).slice(2)+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+function pl(n,a,b){return n+" "+(n===1?a:b)}
+function filtradas(){return DATA.filter(function(e){
+  if(ap.p&&e.puesto!==ap.p)return false;
+  if(ap.d&&e.pub<new Date(ap.d+"T00:00").getTime())return false;
+  if(ap.h&&e.pub>=new Date(ap.h+"T00:00").getTime()+24*H)return false;return true})}
+function pintar(){
+  var base=filtradas(),cnt={futura:0,activa:0,pasada:0};base.forEach(function(e){cnt[e.estado]++});
+  $("tabs").innerHTML=[["futura","Futuras"],["activa","Activas"],["pasada","Pasadas"]].map(function(t){
+    return '<button data-e="'+t[0]+'" class="'+(estado===t[0]?"s":"")+'">'+t[1]+' <span class="n">'+cnt[t[0]]+'</span></button>'}).join("");
+  var rows=base.filter(function(e){return e.estado===estado}).sort(function(a,b){
+    var x=ord.c==="nombre"?a.nombre.toLowerCase():a[ord.c],y=ord.c==="nombre"?b.nombre.toLowerCase():b[ord.c];
+    return(x<y?-1:x>y?1:0)*(ord.asc?1:-1)});
+  document.querySelectorAll("th.o").forEach(function(th){
+    th.textContent=th.textContent.replace(/ [▲▼]$/,"");
+    if(th.dataset.c===ord.c)th.textContent+=ord.asc?" ▲":" ▼"});
+  var et={activa:"En curso",futura:"Programada",pasada:"Finalizada"};
+  $("tb").innerHTML=rows.length?rows.map(function(e){
+    var p=Math.max(0,Math.min(100,Math.round((now-e.ini)/(e.fin-e.ini)*100)));
+    return '<tr><td><div class="nm">'+e.nombre+'</div><div class="dt">'+pl(1,"puesto","puestos")+" · "+pl(e.ofertas,"oferta","ofertas")+'</div></td>'
+    +'<td><span class="chip">'+e.puesto+' <b>'+e.ofertas+'</b></span></td>'
+    +'<td class="f">'+fmt(e.pub)+'</td><td class="f">'+fmt(e.ini)+'</td><td class="f">'+fmt(e.fin)+'</td>'
+    +'<td class="f">'+(e.adj?fmt(e.adj):'<span class="t">Sin adjudicar</span>')+'</td>'
+    +'<td><span class="es '+e.estado+'">'+et[e.estado]+'</span>'+(e.estado==="activa"?'<div class="bar" title="'+p+'% del plazo transcurrido"><i style="width:'+p+'%"></i></div>':"")+'</td>'
+    +'<td class="r"><button class="ic" title="Editar">✎</button></td></tr>'}).join("")
+    :'<tr><td colspan="8" class="vac">No hay elecciones en esta pestaña con los filtros actuales.</td></tr>';
+  $("pie").textContent="Mostrando "+rows.length+(rows.length===1?" elección":" elecciones");
+}
+var pu=[];DATA.forEach(function(e){if(pu.indexOf(e.puesto)<0)pu.push(e.puesto)});pu.sort();
+$("fp").innerHTML+=pu.map(function(p){return'<option>'+p+'</option>'}).join("");
+$("tabs").onclick=function(ev){var b=ev.target.closest("button");if(b){estado=b.dataset.e;pintar()}};
+function ordenar(th){var c=th.dataset.c;ord={c:c,asc:ord.c===c?!ord.asc:true};pintar()}
+document.querySelectorAll("th.o").forEach(function(th){th.onclick=function(){ordenar(th)};
+  th.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ordenar(th)}}});
+$("bb").onclick=function(){ap={p:$("fp").value,d:$("fd").value,h:$("fh").value};pintar()};
+$("bl").onclick=function(){$("fp").value=$("fd").value=$("fh").value="";ap={p:"",d:"",h:""};pintar()};
+pintar();
+</script>
+</body>
+</html>
